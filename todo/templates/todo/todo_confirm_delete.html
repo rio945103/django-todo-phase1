@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}ToDo 削除確認{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">削除確認：{{ todo.title }}</h1>
+
+
+  <p>以下のToDoを削除します。よろしいですか？</p>
+
+  <div class="alert alert-warning">
+    <div class="fw-bold">{{ todo.title }}</div>
+    <div class="small text-muted">
+      締切: {% if todo.due_date %}{{ todo.due_date }}{% else %}なし{% endif %}
+    </div>
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">削除する</button>
+    <a href="{% url 'todo:list' %}" class="btn btn-outline-secondary">キャンセル</a>
+  </form>
+{% endblock %}

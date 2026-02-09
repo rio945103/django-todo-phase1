@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}ToDo 編集{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">ToDo 編集：{{ todo.title }}</h1>
+
+  <form method="post">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    <div class="mb-2">
+      <label class="form-label">タイトル（必須）</label>
+      {{ form.title }}
+      {% if form.title.errors %}
+        <div class="text-danger small">{{ form.title.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">メモ</label>
+      {{ form.memo }}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">締切日</label>
+      {{ form.due_date }}
+    </div>
+
+    <button type="submit" class="btn btn-primary">更新</button>
+    <a href="{% url 'todo:list' %}" class="btn btn-outline-secondary">戻る</a>
+  </form>
+{% endblock %}

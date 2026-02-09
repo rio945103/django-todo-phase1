@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}ToDo 一覧{% endblock %}
+
+{% block content %}
+  <h1 class="h3 mb-3">ToDo 一覧</h1>
+
+  <form method="post" class="mb-4">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    <div class="mb-2">
+      <label class="form-label">タイトル（必須）</label>
+      {{ form.title }}
+      {% if form.title.errors %}
+        <div class="text-danger small">{{ form.title.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">メモ</label>
+      {{ form.memo }}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">締切日</label>
+      {{ form.due_date }}
+    </div>
+
+    <button type="submit" class="btn btn-primary">追加</button>
+  </form>
+
+  {% if todos %}
+    <ul class="list-group">
+      {% for t in todos %}
+        <li class="list-group-item">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="fw-bold">{{ t.title }}</div>
+              {% if t.is_done %}
+                <span class="badge text-bg-secondary ms-2">完了</span>
+              {% endif %}
+              <div class="text-muted small">
+                締切: {% if t.due_date %}{{ t.due_date }}{% else %}なし{% endif %}
+                / 作成: {{ t.created_at|date:"Y-m-d H:i" }}
+              </div>
+            </div>
+        
+            <div class="d-flex gap-2">
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'todo:edit' t.id %}">編集</a>
+              <a class="btn btn-sm btn-outline-danger" href="{% url 'todo:delete' t.id %}">削除</a>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">ToDoはまだありません。</p>
+  {% endif %}
+{% endblock %}
