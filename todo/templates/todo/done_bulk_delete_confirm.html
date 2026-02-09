@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}完了ToDoの一括削除{% endblock %}
+
+{% block content %}
+  <h1 class="h3 mb-3">完了ToDoの一括削除</h1>
+
+  {% if done_count == 0 %}
+    <p class="text-muted">完了ToDoはありません。</p>
+    <a class="btn btn-outline-secondary" href="{% url 'todo:list' %}">戻る</a>
+  {% else %}
+    <div class="alert alert-warning">
+      完了ToDoが <strong>{{ done_count }}</strong> 件あります。すべて削除しますか？
+    </div>
+
+    <form method="post" action="{% url 'todo:done_delete' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">削除する</button>
+      <a class="btn btn-outline-secondary" href="{% url 'todo:list' %}">キャンセル</a>
+    </form>
+  {% endif %}
+{% endblock %}
